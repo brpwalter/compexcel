@@ -1,16 +1,18 @@
 # CompExcel - Java Excel Comparison Tool
 
-Dieses Tool vergleicht zwei Excel-Dateien miteinander und markiert die Unterschiede in einer neuen Datei namens `diff.xlsx`.
+Dieses Tool vergleicht zwei Excel-Dateien miteinander und erstellt einen übersichtlichen Excel-Bericht (`diff.xlsx`).
 
 ## 🚀 Features
 
-* **Vergleich von Inhalten:** Findet abweichende Werte zwischen zwei Excel-Tabellen.
-* **Automatischer Export:** Generiert eine übersichtliche Ergebnisdatei (`diff.xlsx`).
+* **Vergleich von Inhalten:** Vergleicht Zellen in gleichnamigen Tabellenblättern.
+* **Farbige Unterschiede:** Geänderte Werte werden orange, nur in Datei 1 vorhandene Werte rot und nur in Datei 2 vorhandene Werte grün markiert.
+* **Zusammenfassung:** Eine Übersicht zeigt die Anzahl der geänderten, entfernten und hinzugefügten Werte sowie fehlende Tabellenblätter.
+* **Automatischer Export:** Generiert eine Ergebnisdatei (`diff.xlsx`) mit den Werten aus beiden Dateien direkt in den betroffenen Zellen.
 * **Java-basiert:** Läuft plattformunabhängig (Windows, macOS, Linux).
 
 ## 🛠 Voraussetzungen
 
-* **Java JDK 11** oder höher.
+* **Java JDK 21** oder höher.
 * **Apache POI Library** (5.5.1).
 * Ein Build-Tool wie **Maven** oder **Gradle** (empfohlen).
 
@@ -26,12 +28,15 @@ Dieses Tool vergleicht zwei Excel-Dateien miteinander und markiert die Unterschi
 
 ## 💻 Verwendung
 
-1. Lege die beiden zu vergleichenden Dateien in das Projektverzeichnis.
+1. Lege die beiden zu vergleichenden Dateien als `datei1.xlsx` und `datei2.xlsx` in das Projektverzeichnis.
 2. Starte das Programm über deine IDE oder die Konsole:
    
-   Führe die Klasse "ExcelComparator" aus.
+   Führe die Klasse `ExcelComparator` aus. Alternativ kannst du die Pfade als Argumente übergeben:
+   ```bash
+   java compexcel.ExcelComparator alte-datei.xlsx neue-datei.xlsx vergleich.xlsx
+   ```
 
-3. Nach Abschluss des Vorgangs findest du die Datei `diff.xlsx` im Hauptordner.
+3. Ohne Argumente werden `datei1.xlsx`, `datei2.xlsx` und `diff.xlsx` im Projektverzeichnis verwendet. Mit zwei Argumenten lässt sich nur der Pfad der beiden Eingabedateien festlegen; die Ausgabe heißt dann weiterhin `diff.xlsx`.
 
 ## 📂 Projektstruktur
 
